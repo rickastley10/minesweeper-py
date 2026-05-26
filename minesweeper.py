@@ -4,14 +4,15 @@ t.penup()
 t.tracer(0, 0)
 t.hideturtle()
 t.title("minesweeper")
+w=20
+t.setup(w**2, w**2)
 
-t.setup(400, 400)
 grid=[] #set up the grid
 for x in range(10):
     for y in range(10):
         grid.append({
-            "x":(x*20)-100,
-            "y":(y*20)-100, #x and y postitions
+            "x":(x*w)-w*5,
+            "y":(y*w)-w*5, #x and y postitions
             "mine":0, #mines
             "number":0, # number
             "opened":0
@@ -23,8 +24,8 @@ def setup():
     for x in range(10):
         for y in range(10):
             grid.append({
-                "x":(x*20)-100,
-                "y":(y*20)-100, #x and y postitions
+                "x":(x*w)-w*5,
+                "y":(y*w)-w*5, #x and y postitions
                 "mine":0, #mines
                 "number":0, # number
                 "opened":0
@@ -34,8 +35,8 @@ def setup():
     mines=[]
     for i in range(20): #number of mines
         mines.append({
-            "x":((random.randint(1,10))*20)-100,
-            "y":((random.randint(1,10))*20)-100
+            "x":((random.randint(1,10))*w)-w*5,
+            "y":((random.randint(1,10))*w)-w*5
         })
     for i in grid:
         for o in mines:
@@ -45,22 +46,22 @@ def setup():
         for o in grid:
                 if o["mine"]==1:
                     o["number"]=10
-                    if i["x"] == o["x"] and i["y"] == o["y"]+20 and o["mine"]==1:
+                    if i["x"] == o["x"] and i["y"] == o["y"]+w and o["mine"]==1:
                         i["number"]+=1
-                    if i["x"] == o["x"] and i["y"] == o["y"]-20 and o["mine"]==1:
+                    if i["x"] == o["x"] and i["y"] == o["y"]-w and o["mine"]==1:
                         i["number"]+=1
-                    if i["x"] == o["x"]+20 and i["y"] == o["y"] and o["mine"]==1:
+                    if i["x"] == o["x"]+w and i["y"] == o["y"] and o["mine"]==1:
                         i["number"]+=1
-                    if i["x"] == o["x"]-20 and i["y"] == o["y"] and o["mine"]==1:
+                    if i["x"] == o["x"]-w and i["y"] == o["y"] and o["mine"]==1:
                         i["number"]+=1
 
-                    if i["x"] == o["x"]+20 and i["y"] == o["y"]+20 and o["mine"]==1:
+                    if i["x"] == o["x"]+w and i["y"] == o["y"]+w and o["mine"]==1:
                         i["number"]+=1
-                    if i["x"] == o["x"]-20 and i["y"] == o["y"]+20 and o["mine"]==1:
+                    if i["x"] == o["x"]-w and i["y"] == o["y"]+w and o["mine"]==1:
                         i["number"]+=1
-                    if i["x"] == o["x"]+20 and i["y"] == o["y"]-20 and o["mine"]==1:
+                    if i["x"] == o["x"]+w and i["y"] == o["y"]-w and o["mine"]==1:
                         i["number"]+=1
-                    if i["x"] == o["x"]-20 and i["y"] == o["y"]-20 and o["mine"]==1:
+                    if i["x"] == o["x"]-w and i["y"] == o["y"]-w and o["mine"]==1:
                         i["number"]+=1
         
                 
@@ -71,7 +72,7 @@ def rect():
     t.setheading(0)
     t.pendown()
     for i in range(4):
-        t.forward(20)
+        t.forward(w)
         t.right(90)
     t.penup()
 
@@ -119,10 +120,10 @@ def gridrender():
     elif win== 2:
         pass
     if win==1:
-        t.goto(0, 120)
+        t.goto(0, w*6)
         t.write("YOU WON\nclick to play again")
     elif win== 2:
-        t.goto(0, 120)
+        t.goto(0, w*6)
         t.write("YOU lost\nclick to play again")
 
 
@@ -135,7 +136,7 @@ def click(x, y):
         return
     for i in grid:
 
-        if i["x"] < x < i["x"]+20 and i["y"]-20 < y < i["y"]+0:
+        if i["x"] < x < i["x"]+w and i["y"]-w < y < i["y"]+0:
 
             if i["mine"] == 1:
                 win=2
@@ -156,42 +157,42 @@ def click(x, y):
 
                             for o in grid:
 
-                                if current["x"] == o["x"] and current["y"] == o["y"]+20:
+                                if current["x"] == o["x"] and current["y"] == o["y"]+w:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"] and current["y"] == o["y"]-20:
+                                if current["x"] == o["x"] and current["y"] == o["y"]-w:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"]+20 and current["y"] == o["y"]:
+                                if current["x"] == o["x"]+w and current["y"] == o["y"]:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"]-20 and current["y"] == o["y"]:
+                                if current["x"] == o["x"]-w and current["y"] == o["y"]:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"]+20 and current["y"] == o["y"]+20:
+                                if current["x"] == o["x"]+w and current["y"] == o["y"]+w:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"]-20 and current["y"] == o["y"]+20:
+                                if current["x"] == o["x"]-w and current["y"] == o["y"]+w:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"]+20 and current["y"] == o["y"]-20:
+                                if current["x"] == o["x"]+w and current["y"] == o["y"]-w:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
 
-                                if current["x"] == o["x"]-20 and current["y"] == o["y"]-20:
+                                if current["x"] == o["x"]-w and current["y"] == o["y"]-w:
                                     if o["opened"] == 0 and o["mine"] == 0:
                                         o["opened"] = 1
                                         changed = 1
