@@ -104,7 +104,7 @@ def gridrender():
 
     for i in grid:
         if i["opened"]==1:
-            t.goto(i["x"]+5, i["y"]-15)
+            t.goto(i["x"]+w/4, i["y"]-(w/4)*3)
             if i["number"]!=0:
                 x= i["number"]
                 x=int(x)
