@@ -32,7 +32,7 @@ def setup():
     m=10
     
     mines=[]
-    for i in range(10):
+    for i in range(20): #number of mines
         mines.append({
             "x":((random.randint(1,10))*20)-100,
             "y":((random.randint(1,10))*20)-100
@@ -135,7 +135,7 @@ def click(x, y):
         return
     for i in grid:
 
-        if i["x"] < x < i["x"]+20 and i["y"] < y < i["y"]+20:
+        if i["x"] < x < i["x"]+20 and i["y"]-20 < y < i["y"]+0:
 
             if i["mine"] == 1:
                 win=2
